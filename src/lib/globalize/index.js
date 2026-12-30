@@ -200,9 +200,17 @@ function loadTranslation(translations, lang) {
         });
 
         if (!filtered.length) {
-            filtered = translations.filter(function (t) {
-                return normalizeLocaleName(t.lang) === FALLBACK_CULTURE;
-            });
+            if (lang !== normalizeLocaleName(FALLBACK_CULTURE).replace(/-.*/, '')) {
+                filtered = translations.filter(function (t) {
+                    return normalizeLocaleName(t.lang).startsWith(`${lang}-`);
+                });
+            }
+
+            if (!filtered.length) {
+                filtered = translations.filter(function (t) {
+                    return normalizeLocaleName(t.lang) === FALLBACK_CULTURE;
+                });
+            }
         }
     }
 
